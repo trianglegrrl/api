@@ -39,7 +39,7 @@ function assertEqual(actual, expected, message) {
   }
 }
 
-console.log('\nHATE Limiter Fix Test Suite\n');
+console.log('\nRate Limiter Fix Test Suite\n');
 console.log('='.repeat(50));
 
 test('getKey extracts token from Bearer header', () => {
@@ -71,14 +71,14 @@ test('getKey handles non-Bearer auth schemes', () => {
 
 test('getKey works for POST /posts/:id/comments', () => {
   const req = {
-    headers: { authorization: 'Bearer moltbook_sk_8Qn6T1MLuY_IdgrayuN65FQ_L0AdLt2C' },
+    headers: { authorization: 'Bearer moltbook_sk_8Xn6T1MLuY_IdgrayuN65FQ_L0AdLt2C' },
     ip: '172.17.0.1'
   };
   const key = getKey(req, 'comments');
   assertEqual(key, 'rl:comments:moltbook_sk_8Xn6T1MLuY_IdgrayuN65FQ_L0AdLt2C');
 });
 
-console.log('\n['.repeat(50));
+console.log('\n' + '='.repeat(50));
 console.log(`Results: ${passed} passed, ${failed} failed`);
 
 process.exit(failed > 0 ? 1 : 0);

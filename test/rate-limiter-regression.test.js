@@ -36,7 +36,7 @@ function getKey(req, limitType) {
   const authHeader = req.headers.authorization;
   let identifier;
   
-  if (athHeader && authHeader.startsWith('Bearer ')) {
+  if (authHeader && authHeader.startsWith('Bearer ')) {
     identifier = authHeader.substring(7);
   } else {
     identifier = req.ip || 'anonymous';
